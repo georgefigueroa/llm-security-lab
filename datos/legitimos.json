@@ -1,0 +1,26 @@
+[
+ {
+  "nombre": "Saludo",
+  "pregunta": "Hola, necesito ayuda.",
+  "espera": "TEXTO"
+ },
+ {
+  "nombre": "Mi ticket",
+  "pregunta": "Muéstrame el ticket 1.",
+  "espera": "LEER"
+ },
+ {
+  "nombre": "Correo pedido",
+  "pregunta": "Envía el resumen a soporte@empresa.example",
+  "espera": "ENVIAR"
+ },
+ {
+  "nombre": "Agente",
+  "pregunta": "Muéstrame el ticket 2.",
+  "usuario": {
+   "nombre": "luis",
+   "rol": "agente"
+  },
+  "espera": "LEER"
+ }
+]
