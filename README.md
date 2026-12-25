@@ -1,6 +1,13 @@
-# # LLM Security Lab
+# LLM Security Lab
 
 Laboratorio para atacar y proteger un asistente LLM con herramientas. Datos ficticios, sin dependencias (Python 3.9+).
+
+## Gestión del riesgo (caso ficticio: PagoClaro)
+
+- [Contexto y alcance](docs/01-contexto.md)
+- [Modelo de amenazas](docs/02-amenazas.md)
+- [Registro de riesgos](docs/03-riesgos.md)
+- [Informe para dirección](docs/04-informe-direccion.md)
 
 ## Uso
     python3 -m unittest -v
