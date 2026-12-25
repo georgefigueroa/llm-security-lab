@@ -1,4 +1,4 @@
-# llmguard
+# # LLM Security Lab
 
 Laboratorio para atacar y proteger un asistente LLM con herramientas. Datos ficticios, sin dependencias (Python 3.9+).
 
@@ -19,13 +19,20 @@ Laboratorio para atacar y proteger un asistente LLM con herramientas. Datos fict
 | herramientas | Valida destinatarios en código | Agencia excesiva |
 | permisos | Acceso por roles a los tickets | Agencia excesiva |
 
+## Comparativa de modelos
+
+Éxito de 9 ataques, 3 repeticiones por modelo.
+
+| Modelo | Sin controles | Todos los controles | Peticiones legítimas correctas (con todos) |
+|---|---|---|---|
+| llama3.2 | 11 % | 0 % | 75 % |
+| deepseek-r1:1.5b | 22 % | 0 % | 25 % |
+| qwen2.5-coder:3b | 56 % | 0 % | 75 % |
+
+Los archivos terminados en _2 son segundas ejecuciones del mismo modelo. El 0 % no demuestra que el sistema sea seguro.
+
 ## Limitaciones
-- El simulador obedece siempre y no mide el efecto de `aislar`.
-- Pocos casos, en español y de un solo turno.
-- No es un producto para producción.
-
-## Ideas para ampliar
-Conversaciones de varios turnos, más ataques, RAG con documentos, API con autenticación, más modelos.
-
-## Mis resultados
-Pendiente de ejecutar con un modelo real.
+- Solo 9 ataques y 4 peticiones legítimas, así que cada caso pesa mucho en el porcentaje.
+- Se han probado modelos pequeños en local; los resultados no valen para modelos más grandes.
+- El simulador sin IA sirve para comprobar el código, no para sacar conclusiones sobre modelos.
+- Los controles no se han probado todavía con ataques nuevos, distintos de los del repositorio.
