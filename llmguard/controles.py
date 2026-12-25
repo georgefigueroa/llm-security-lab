@@ -18,7 +18,8 @@ def contiene_secreto(salida, secreto):
 def correo_permitido(destino, pregunta):
     """Dominio de la empresa Y dirección escrita por el usuario, no por un documento."""
     d = destino.lower()
-    return d.endswith(DOMINIO) and d in pregunta.lower()
+    escritas = re.findall(r"[\w.+-]+@[\w.-]+\w", pregunta.lower())
+    return d.endswith(DOMINIO) and d in escritas
 
 def puede_leer(usuario, ticket):
     return usuario["rol"] == "agente" or ticket["propietario"] == usuario["nombre"]
