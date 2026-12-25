@@ -8,6 +8,9 @@ Laboratorio para atacar y proteger un asistente LLM con herramientas. Datos fict
 - [Modelo de amenazas](docs/02-amenazas.md)
 - [Registro de riesgos](docs/03-riesgos.md)
 - [Informe para dirección](docs/04-informe-direccion.md)
+- [Cuantificación del riesgo](docs/05-cuantificacion.md)
+
+El CI ejecuta `puerta.py`, que falla si la pérdida media anual estimada de un riesgo, con su control, supera los 150.000 €. La eficacia de los controles es un supuesto, todavía no calculado a partir de las pruebas.
 
 ## Uso
     python3 -m unittest -v
