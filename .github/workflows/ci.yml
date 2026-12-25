@@ -9,3 +9,4 @@ jobs:
       - uses: actions/checkout@v4
       - run: python3 -m unittest -v
       - run: python3 -m llmguard evaluar --estricto
+      - run: python3 puerta.py
