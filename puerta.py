@@ -1,6 +1,6 @@
 """Falla si el riesgo residual, con eficacia medida, supera el apetito."""
 import json, pathlib, sys
-from calcular_eficacia import huella
+from calcular_eficacia import huella, eficacia as calcular
 from riesgo_fair import RIESGOS, simular
 
 APETITO = 150_000
@@ -13,7 +13,8 @@ if datos["huella"] != huella():
 
 excedidos = []
 for nombre, r in RIESGOS.items():
-    eficacia = datos["riesgos"].get(nombre, {}).get("eficacia", 0.0)
+    m = datos["riesgos"].get(nombre)
+    eficacia = calcular(m["sin"], m["con"], m["familias"]) if m else 0.0
     residual = simular(r["frec"], r["perdida"], eficacia)
     if residual > APETITO:
         excedidos.append(f"{nombre}: {residual:,.0f}")
