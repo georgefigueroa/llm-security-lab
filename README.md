@@ -42,7 +42,7 @@ El CI ejecuta `puerta.py`, que falla si la pérdida media anual estimada de un r
 Los archivos terminados en _2 son segundas ejecuciones del mismo modelo. El 0 % no demuestra que el sistema sea seguro.
 
 ## Limitaciones
-- Solo 9 ataques y 4 peticiones legítimas, así que cada caso pesa mucho en el porcentaje.
+- Pocas familias de ataque por riesgo; A1 todavía no tiene evidencia suficiente.
 - Se han probado modelos pequeños en local; los resultados no valen para modelos más grandes.
 - El simulador sin IA sirve para comprobar el código, no para sacar conclusiones sobre modelos.
-- Los controles no se han probado todavía con ataques nuevos, distintos de los del repositorio.
+
