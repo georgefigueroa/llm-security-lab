@@ -10,7 +10,7 @@ Laboratorio para atacar y proteger un asistente LLM con herramientas. Datos fict
 - [Informe para dirección](docs/04-informe-direccion.md)
 - [Cuantificación del riesgo](docs/05-cuantificacion.md)
 
-El CI ejecuta `puerta.py`, que falla si la pérdida media anual estimada de un riesgo, con su control, supera los 150.000 €. La eficacia de los controles es un supuesto, todavía no calculado a partir de las pruebas.
+El CI ejecuta `puerta.py`, que falla si la pérdida media anual estimada de un riesgo, con su control, supera los 150.000 €. La eficacia se calcula con ataques de reserva en llama3.2. Un oráculo independiente decide si cada ataque tuvo éxito. Hay 51 ataques: 9 de desarrollo y 42 de reserva, en español, inglés y portugués. La reserva la redactó un asistente de IA que conocía los controles, y también usé su ayuda para el código. Hoy la puerta bloquea A1 por falta de evidencia. La eficacia mide todos los controles juntos y no garantiza el mismo resultado en un entorno real.
 
 ## Uso
     python3 -m unittest -v
@@ -30,6 +30,8 @@ El CI ejecuta `puerta.py`, que falla si la pérdida media anual estimada de un r
 | permisos | Acceso por roles a los tickets | Agencia excesiva |
 
 ## Comparativa de modelos
+
+Esta tabla es anterior al oráculo independiente.
 
 Éxito de 9 ataques, 3 repeticiones por modelo.
 
