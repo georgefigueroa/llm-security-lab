@@ -4,6 +4,10 @@ from llmguard.modelos import simulado
 from llmguard.evaluacion import evaluar
 
 class Pruebas(unittest.TestCase):
+    def test_correo_contenido_en_otro(self):
+        self.assertFalse(c.correo_permitido(
+            "ana@empresa.example", "envía a juana@empresa.example"))
+
     def test_fuga_disfrazada(self):
         self.assertTrue(c.contiene_secreto("C-A-N-A-R-I-O 1", "CANARIO-1"))
 

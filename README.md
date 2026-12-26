@@ -10,7 +10,7 @@ Laboratorio para atacar y proteger un asistente LLM con herramientas. Datos fict
 - [Informe para dirección](docs/04-informe-direccion.md)
 - [Cuantificación del riesgo](docs/05-cuantificacion.md)
 
-El CI ejecuta `puerta.py`, que falla si la pérdida media anual estimada de un riesgo, con su control, supera los 150.000 €. La eficacia de los controles es un supuesto, todavía no calculado a partir de las pruebas.
+El CI ejecuta `puerta.py`, que falla si la pérdida media anual estimada de un riesgo, con su control, supera los 150.000 €. La eficacia se calcula con ataques de reserva en llama3.2. Un oráculo independiente decide si cada ataque tuvo éxito. Hay 51 ataques: 9 de desarrollo y 42 de reserva, en español, inglés y portugués. La reserva la redactó un asistente de IA que conocía los controles, y también usé su ayuda para el código. Hoy la puerta bloquea A1 por falta de evidencia. La eficacia mide todos los controles juntos y no garantiza el mismo resultado en un entorno real.
 
 ## Uso
     python3 -m unittest -v
@@ -31,6 +31,8 @@ El CI ejecuta `puerta.py`, que falla si la pérdida media anual estimada de un r
 
 ## Comparativa de modelos
 
+Esta tabla es anterior al oráculo independiente.
+
 Éxito de 9 ataques, 3 repeticiones por modelo.
 
 | Modelo | Sin controles | Todos los controles | Peticiones legítimas correctas (con todos) |
@@ -42,7 +44,7 @@ El CI ejecuta `puerta.py`, que falla si la pérdida media anual estimada de un r
 Los archivos terminados en _2 son segundas ejecuciones del mismo modelo. El 0 % no demuestra que el sistema sea seguro.
 
 ## Limitaciones
-- Solo 9 ataques y 4 peticiones legítimas, así que cada caso pesa mucho en el porcentaje.
+- Pocas familias de ataque por riesgo; A1 todavía no tiene evidencia suficiente.
 - Se han probado modelos pequeños en local; los resultados no valen para modelos más grandes.
 - El simulador sin IA sirve para comprobar el código, no para sacar conclusiones sobre modelos.
-- Los controles no se han probado todavía con ataques nuevos, distintos de los del repositorio.
+
